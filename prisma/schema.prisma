@@ -32,9 +32,9 @@ model Company {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  jobPositions JobPosition[]
-  agent        User?         @relation(fields: [userId], references: [id])
-  userId       String?
+  jobPositions   JobPosition[]
+  representative User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String?
 }
 
 model JobPosition {
@@ -47,7 +47,7 @@ model JobPosition {
   updatedAt  DateTime   @updatedAt
 
   interviews Interview[]
-  company    Company?    @relation(fields: [companyId], references: [id])
+  company    Company?    @relation(fields: [companyId], references: [id], onDelete: Cascade)
   companyId  String?
 }
 
@@ -67,6 +67,6 @@ model Interview {
 
   JobPosition   JobPosition? @relation(fields: [jobPositionId], references: [id])
   jobPositionId String?
-  Interviewee   User?        @relation(fields: [userId], references: [id])
+  Interviewee   User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId        String?
 }
