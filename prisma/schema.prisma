@@ -1,15 +1,72 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid(7))
+  name      String
+  username  String
+  email     String
+  role      Roles
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  interviews Interview[]
+  companies  Company[]
+}
+
+enum Roles {
+  ADMIN
+  INTERVIEWEE
+  COMPANY
+}
+
+model Company {
+  id        String   @id @default(uuid(7))
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  jobPositions JobPosition[]
+  agent        User?         @relation(fields: [userId], references: [id])
+  userId       String?
+}
+
+model JobPosition {
+  id         String     @id @default(uuid(7))
+  name       String
+  seniority  Seniority?
+  hardSkills String?
+  softSkills String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  interviews Interview[]
+  company    Company?    @relation(fields: [companyId], references: [id])
+  companyId  String?
+}
+
+enum Seniority {
+  INTERNSHIP
+  JUNIOR
+  MIDLEVEL
+  SENIOR
+}
+
+model Interview {
+  id        String   @id @default(uuid(7))
+  score     Int?
+  feedback  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  JobPosition   JobPosition? @relation(fields: [jobPositionId], references: [id])
+  jobPositionId String?
+  Interviewee   User?        @relation(fields: [userId], references: [id])
+  userId        String?
 }
