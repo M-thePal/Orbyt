@@ -10,8 +10,9 @@ datasource db {
 model User {
   id        String   @id @default(uuid(7))
   name      String
-  username  String
-  email     String
+  username  String   @unique
+  email     String   @unique
+  password  String
   role      Roles
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -23,12 +24,12 @@ model User {
 enum Roles {
   ADMIN
   INTERVIEWEE
-  COMPANY
+  REPRESENTATIVE
 }
 
 model Company {
   id        String   @id @default(uuid(7))
-  name      String
+  name      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -62,6 +63,7 @@ model Interview {
   id        String   @id @default(uuid(7))
   score     Int?
   feedback  String?
+  link      String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -69,4 +71,12 @@ model Interview {
   jobPositionId String?
   Interviewee   User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId        String?
+}
+
+model session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
 }
