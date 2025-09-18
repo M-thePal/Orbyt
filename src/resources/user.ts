@@ -1,6 +1,6 @@
 import { ActionRequest, ResourceWithOptions } from 'adminjs';
 import { getModelByName } from '@adminjs/prisma';
-import { prisma } from '../prisma/index.js';
+import { prisma} from '../prisma/index.js';
 import { disableDateEdit } from './global-properties.js';
 import bcrypt from 'bcrypt';
 
