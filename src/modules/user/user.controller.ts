@@ -5,6 +5,7 @@ const userService = new UserService();
 
 export const userRoutes = (app: any) => {
   app.get('/api/users', async (req: Request, res: Response) => {
+    console.log('test');
     const users = await userService.findAll();
     res.json(users);
   });
