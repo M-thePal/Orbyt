@@ -47,7 +47,7 @@ const start = async () => {
   userRoutes(app);
   app.listen(PORT, () => {
     console.log(
-        `AdminJS started on http://localhost:${PORT}${admin.options.rootPath}`,
+        `AdminJS started on http://localhost:${PORT}${admin.options.rootPath}!`,
     );
   });
 };
