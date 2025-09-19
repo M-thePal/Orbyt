@@ -3,18 +3,20 @@ services:
     image: postgres:15
     container_name: my_postgres
     restart: always
-    env_file:
-      - .env
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
   app:
     build: .
     ports:
       - "3003:3003"
-    env_file:
-      - .env
+    environment:
+      DATABASE_URL: postgresql://myuser:mypassword@postgres:5432/mydatabase?schema=public&connect_timeout=5
     depends_on:
       - postgres
     restart: unless-stopped
