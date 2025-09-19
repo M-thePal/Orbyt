@@ -1,6 +1,6 @@
 import { AdminJS } from 'adminjs';
 import { Database, Resource } from '@adminjs/prisma';
-import { componentLoader } from '../components/component-loader.js';
+// import { componentLoader } from '../components/component-loader.js';
 import {
   companyResource,
   userResource,
@@ -11,7 +11,7 @@ import {
 AdminJS.registerAdapter({ Database, Resource });
 
 const admin = new AdminJS({
-  componentLoader,
+  // componentLoader,
   env: {
     REACT_APP_BACKEND_BASE_URL: process.env
       .REACT_APP_BACKEND_BASE_URL as string,

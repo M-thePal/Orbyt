@@ -1,13 +1,34 @@
+// session-config.js
 import Connect from "connect-pg-simple";
 import session from "express-session";
+import { PrismaClient } from "@prisma/client";
 
 const ConnectSession = Connect(session);
-const sessionStore = new ConnectSession({
-  conObject: {
-    connectionString: process.env.DATABASE_URL,
-    ssl: process.env.NODE_ENV === "production",
-  },
-  tableName: "session",
-  createTableIfMissing: true,
-});
-export { sessionStore };
+let sessionStore: any = null;
+
+export const initSessionStore = async () => {
+  if (sessionStore) return sessionStore;
+
+  // Optional: Test DB connection first
+  const prisma = new PrismaClient();
+  try {
+    await prisma.$connect();
+    console.log("✅ Database connected — initializing session store...");
+  } catch (error) {
+    console.error("❌ Failed to connect to database:", error);
+    throw error;
+  } finally {
+    await prisma.$disconnect();
+  }
+
+  // Now initialize session store
+  sessionStore = new ConnectSession({
+    conString: process.env.DATABASE_URL,  // ← Critical fix
+    tableName: "session",
+    createTableIfMissing: true,
+  });
+
+  return sessionStore;
+};
+
+export { sessionStore }; // remains null until initialized
