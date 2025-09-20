@@ -33,7 +33,7 @@ Make sure you have these installed:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/yourusername/orbyt.git
+git clone https://github.com/M-thePal/orbyt.git
 cd orbyt
 
 # 2. Install Node dependencies (for dev tools like tsc, prisma, etc.)
