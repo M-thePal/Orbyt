@@ -22,6 +22,7 @@
     "@adminjs/passwords": "^4.0.0",
     "@adminjs/prisma": "^5.0.3",
     "@adminjs/upload": "^4.0.2",
+    "@livekit/agents-plugin-openai": "^1.0.5",
     "@prisma/client": "^5.13.0",
     "@types/bcrypt": "^5.0.2",
     "adminjs": "^7.8.9",
@@ -38,6 +39,8 @@
     "express-session": "^1.18.0",
     "http-errors": "~1.6.3",
     "leaflet-control-geocoder": "^2.4.0",
+    "livekit-client": "^2.15.7",
+    "livekit-server-sdk": "^2.13.3",
     "morgan": "~1.9.1",
     "qrcode": "^1.5.4",
     "tslib": "^2.6.3"
@@ -55,7 +58,7 @@
     "typescript": "^5.8.3"
   },
   "prisma": {
-    "seed": "node prisma/seed.js",
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts",
     "seed-prod": "node prisma/seed.js"
   }
 }
