@@ -1,7 +1,7 @@
 
 
 markdown
-# 🛒 Orbyt — AI-based interviews (OpenAI+ Express + Prisma + AdminJS)
+# Orbyt — AI-based interviews (OpenAI+ Express + Prisma + AdminJS)
 
 > A modular backend with admin panel, built with Express.js, Prisma ORM, PostgreSQL, and AdminJS. Docker-ready, TypeScript-powered, and easy to extend.
 
